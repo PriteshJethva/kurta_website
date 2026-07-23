@@ -1,0 +1,1274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+:root {
+    --text-dark: #262626;
+    --text-muted: rgba(38, 38, 38, 0.72);
+    --surface: #ffffff;
+    --surface-soft: #f7f4ee;
+    --surface-tint: #f5f1e7;
+    --accent: #c79b4f;
+    --accent-dark: #8d692f;
+    --border-soft: rgba(38, 38, 38, 0.08);
+    --border-strong: rgba(38, 38, 38, 0.16);
+    --card-shadow: 0 18px 46px rgba(38, 38, 38, 0.08);
+}
+
+.container {
+    display: block;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+
+/* Hero Section Start */
+.hero-main {
+    position: relative;
+    min-height: 650px;
+}
+
+.hero-main .image {
+    height: 650px;
+}
+
+.hero-main .image picture,
+.hero-main .image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-main .image img {
+    object-fit: cover;
+}
+
+.hero-text {
+    position: absolute;
+    top: 176px;
+    max-width: 560px;
+    color: var(--text-dark);
+}
+
+.hero-text h1 {
+    font-family: 'Outfit';
+    margin-bottom: 16px;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 63px;
+
+}
+
+.hero-text p {
+    margin-bottom: 40px;
+    color: var(--text-dark);
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.hero-actions a {
+    display: block;
+    line-height: 16px;
+    padding: 14px 20px;
+    border: 1px solid var(--text-dark);
+    color: #ffffff;
+    background: var(--text-dark);
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    border-radius: 5px;
+}
+
+.hero-actions a:hover {
+    background: #ffffff;
+    color: var(--text-dark);
+}
+
+.hero-actions .hero-secondary-action {
+    border-color: rgba(38, 38, 38, 0.14);
+    background: rgba(255, 255, 255, 0.84);
+    color: var(--text-dark);
+}
+/* Hero Setion End */
+
+
+/* Category Start */
+.category-showcase {
+    padding: 30px 0px;
+    overflow: hidden;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0 10px;
+}
+
+.category-card {
+    color: var(--text-dark);
+}
+
+.category-card-media {
+    display: block;
+    overflow: hidden;
+    background: var(--surface-soft);
+}
+
+.category-card-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.71;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(.215, .61, .355, 1);
+}
+
+.category-card:hover .category-card-media img {
+    transform: scale(1.1);
+}
+
+.category-card-title {
+    font-family: 'Outfit';
+    display: block;
+    padding-top: 16px;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 43.2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+/* Category End */
+
+
+/* BestSeller Section Start */
+.bestseller-main {
+     flex: 0 0 calc((100% - (var(--cards-visible, 5) - 1) * 22px) / var(--cards-visible, 5));
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.bestseller-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.bestseller-image-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #f6f1ea;
+}
+
+.bestseller-media-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    color: inherit;
+}
+
+/* Main image */
+.bestseller-main-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5.2;
+    object-fit: cover;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.bestseller-image-link.is-hovered .bestseller-main-img {
+    opacity: 0;
+    transform: scale(1.04);
+}
+
+/* Hover image */
+.bestseller-hover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.bestseller-image-link.is-hovered .bestseller-hover-img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Sale badge */
+.bestseller-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    min-width: 25px;
+    padding: 6px 8px;
+    background: #262626;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Top-right wishlist icon */
+.bestseller-actions-top {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bestseller-image-link.is-hovered .bestseller-actions-top {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.bestseller-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #262626;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bestseller-icon-btn:hover {
+    background: #262626;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.bestseller-icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Add to Cart bar */
+.bestseller-atc-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    padding: 14px 14px;
+    background: #ffffff;
+    color: #262626;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(38,38,38,0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transform: translateY(calc(100% + 20px));
+    transition: .2s ease opacity, .2s ease visibility, .3s ease transform;
+}
+
+.bestseller-image-link.is-hovered .bestseller-atc-bar {
+    transform: translateY(0);
+}
+
+.bestseller-atc-bar:hover {
+    background: #262626;
+    color: #ffffff;
+}
+
+.bestseller-atc-bar:disabled {
+    cursor: not-allowed;
+}
+
+.bestseller-atc-bar {
+    display: none;
+}
+
+.bestseller-atc-bar svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: stroke 0.2s ease;
+}
+
+/* Text section */
+.bestseller-text {
+    color: #262626;
+    line-height: 1.45;
+    text-align: left;
+    padding: 16px 0 24px;
+}
+
+.bestseller-title {
+    color: #262626;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: capitalize;
+}
+
+.bestseller-reviews {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(38, 38, 38, 0.7);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.bestseller-star {
+    color: #f2b500;
+    font-size: 19px;
+}
+
+.price {
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.price .old {
+    color: #8c8c8c;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+
+.price .new {
+    color: #262626;
+}
+
+/* Section layout */
+.bestseller-section {
+    padding: 30px 0;
+}
+
+.bestseller-section .bestseller-title-main {
+    display: block;
+    margin-bottom: 48px;
+}
+
+.bestseller-title-main span {
+    display: block;
+}
+
+.bestseller-title-main .title-1 {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 26px;
+    color: #262626;
+}
+
+.bestseller-title-main .title-2 {
+    font-family: 'Outfit';
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.4;
+    color: #262626;
+}
+
+.bestseller-shell {
+    position: relative;
+}
+
+.bestseller-slider {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.bestseller-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.bestseller-track {
+    display: flex;
+    gap: 22px;
+}
+
+.bestseller-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 2px 6px #36363626;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.bestseller-arrow:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.04);
+}
+
+.bestseller-arrow:disabled {
+    opacity: 0.45;
+    cursor: default;
+    box-shadow: none;
+}
+
+.bestseller-arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.bestseller-arrow-left {
+    left: -58px;
+    transform: translateY(-50%);
+}
+
+.bestseller-arrow-right {
+    right: -58px;
+    transform: translateY(-50%);
+}
+
+.viewall-button {
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+}
+
+.viewall-button a {
+    border: 1px solid #262626;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: transparent;
+    padding: 14px 20px;
+    color: #262626;
+    font-weight: 600;
+}
+
+.viewall-button a:hover {
+    color: white;
+    background-color: #262626;
+}
+/* BestSeller Section End */
+
+
+/* Occasion Start */
+.occasion-section {
+    padding: 60px 0;
+    background-color: #f5f5f5;
+}
+
+.occasion-title {
+    font-family: 'Outfit';
+    font-size: 30px;
+    padding-bottom: 48px;
+    font-weight: 500;
+}
+
+.occasion-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.occasion-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--surface-soft);
+    box-shadow: var(--card-shadow);
+}
+
+.occasion-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.74;
+    object-fit: cover;
+    transition: transform 0.75s cubic-bezier(.215, .61, .355, 1);
+}
+
+.occasion-card:hover img {
+    transform: scale(1.1);
+}
+
+.occasion-card span {
+    border-radius: 5px;
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    display: inline-block;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.46);
+    background-color: white;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
+}
+
+/* Occasion End */
+
+
+/* Top Picks Start */
+.top-picks-section {
+    padding: 30px 0 30px;
+}
+
+.top-picks-section .top-pick-title {
+    display: block;
+    margin-bottom: 48px;
+}
+
+.top-pick-title span {
+    display: block;
+}
+
+.top-pick-title .title-1 {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 26px;
+    color: #262626;
+}
+
+.top-pick-title .title-2 {
+    font-family: 'Outfit';
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.4;
+    color: #262626;
+}
+
+.top-picks-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Top Picks End */
+
+
+/* Combo Staction Start */
+.combo-banner-section {
+    padding: 30px 0 30px;
+}
+
+.combo-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 450px;
+}
+
+.combo-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.combo-banner-content {
+    padding-top: 86px;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 2;
+    max-width: 472px;
+    color: #262626;
+}
+
+.combo-banner-content h2 {
+    font-family: 'Outfit';
+    display: block;
+    margin-bottom: 16px;
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.combo-banner-content p {
+    margin-bottom: 20px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 27px;
+}
+
+/* Combo Staction Start */
+
+
+/* Fresh Section Start */
+.fresh-arrivals-section {
+    padding: 30px 0;
+}
+
+.fresh-arrivals-section .fresh-arrivals-title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 48px;
+    font-family: 'Outfit';
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.4;
+    color: #262626;
+}
+
+.arrival-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.arrival-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.arrival-card img {
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.8;
+    object-fit: cover;
+    transition: transform 0.75s cubic-bezier(.215, .61, .355, 1);
+}
+
+.arrival-card:hover img {
+    transform: scale(1.1);
+}
+
+.arrival-card-content {
+    width: 100%;
+    position: absolute;
+    text-align: center;
+    align-items: center;
+    bottom: 40px;
+    z-index: 2;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.arrival-card-content strong {
+    font-family: 'Outfit';
+    color: #ffffff;
+    cursor: default;
+    display: block;
+    margin-bottom: 18px;
+    padding: 0 25px;
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 70px;
+    text-transform: uppercase;
+}
+
+.arrival-card-content span:last-child {
+    display: inline-flex;
+    padding-top: 4px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.arrival-card-content span:last-child:hover {
+    border-color: #262626;
+    color: #262626;
+}
+
+/* Fresh Section Start */
+
+
+/* Socially Section Start */
+.socially-section {
+    padding: 30px 0 60px;
+}
+
+.socially-title {
+    font-family: 'Outfit';
+    font-size: 30px;
+    padding-bottom: 48px;
+    font-weight: 500;
+}
+
+.socially-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.socially-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--surface-soft);
+    box-shadow: var(--card-shadow);
+}
+
+.socially-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 0.74;
+    object-fit: cover;
+    transition: transform 0.75s cubic-bezier(.215, .61, .355, 1);
+}
+
+.socially-card:hover img {
+    filter: brightness(.5);   
+}
+/* Socially Section End  */
+
+
+/* Promise Section Start */
+.promise-section {
+    padding: 60px 0;
+}
+
+.promise-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0px;
+}
+
+.promise-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+}
+
+.promise-copy h2 {
+    font-family: 'Outfit';
+    margin-bottom: 24px;
+    color: var(--text-dark);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.promise-copy p {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.promise-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.promise-feature {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.promise-feature img {
+    height: 80px;
+    width: 80px;
+    margin-right: 24px;
+    object-fit: contain;
+}
+
+.promise-feature h3 {
+    font-family: 'Outfit';
+    font-size: 20px;
+    font-weight: 500;
+}
+/* Promise Section Start */
+
+@media (max-width: 1280px) {
+    .container {
+        max-width: 100%;
+        padding: 0 24px;
+    }
+
+    .bestseller-section {
+        --cards-visible: 4;
+    }
+
+    .bestseller-arrow-left {
+        left: 12px;
+    }
+
+    .bestseller-arrow-right {
+        right: 12px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero-main,
+    .hero-main .image {
+        min-height: 560px;
+        height: 560px;
+    }
+
+    .hero-text {
+        top: 120px;
+        max-width: 500px;
+    }
+
+    .hero-text h1 {
+        font-size: 44px;
+        line-height: 1.18;
+    }
+
+    .category-grid,
+    .socially-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .category-card-title {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    .bestseller-section {
+        --cards-visible: 3;
+    }
+
+    .occasion-grid,
+    .arrival-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .combo-banner-content h2 {
+        font-size: 40px;
+        line-height: 1.2;
+    }
+
+    .arrival-card-content strong {
+        font-size: 34px;
+        line-height: 1.18;
+    }
+
+    .promise-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .promise-copy {
+        padding: 26px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-main {
+        min-height: 600px;
+        overflow: hidden;
+        background: #f7f5ef;
+    }
+
+    .hero-main .image {
+        height: 100%;
+        min-height: 600px;
+    }
+
+    .hero-main .image img {
+        object-position: top center;
+    }
+
+    .hero-main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(247, 245, 239, 0.18) 38%,
+            rgba(247, 245, 239, 0.95) 62%,
+            #f7f5ef 100%
+        );
+        pointer-events: none;
+    }
+
+    .hero-main .container {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 30px;
+    }
+
+    .hero-text {
+        position: static;
+        max-width: 430px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+        line-height: 1.16;
+    }
+
+    .hero-text p {
+        margin-bottom: 22px;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .category-showcase {
+        padding: 22px 0;
+    }
+
+    .category-grid,
+    .socially-grid {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 0 16px 4px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .category-grid::-webkit-scrollbar,
+    .socially-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-card,
+    .socially-card {
+        flex: 0 0 42%;
+        scroll-snap-align: start;
+    }
+
+    .category-card-title {
+        padding-top: 10px;
+        font-size: 18px;
+    }
+
+    .bestseller-section,
+    .top-picks-section,
+    .combo-banner-section,
+    .fresh-arrivals-section {
+        padding: 24px 0;
+    }
+
+    .occasion-section,
+    .promise-section {
+        padding: 42px 0;
+    }
+
+    .bestseller-section .bestseller-title-main,
+    .top-picks-section .top-pick-title,
+    .fresh-arrivals-section .fresh-arrivals-title,
+    .occasion-title,
+    .socially-title {
+        margin-bottom: 28px;
+        padding-bottom: 0;
+        font-size: 26px;
+    }
+
+    .bestseller-section {
+        --cards-visible: 2;
+    }
+
+    .bestseller-track {
+        gap: 14px;
+    }
+
+    .bestseller-track .bestseller-main {
+        flex-basis: calc((100% - 14px) / 2);
+    }
+
+    .top-picks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+    }
+
+    .bestseller-arrow {
+        display: none;
+    }
+
+    .bestseller-actions-top,
+    .bestseller-image-link.is-hovered .bestseller-actions-top {
+        opacity: 1;
+        transform: none;
+    }
+
+    .bestseller-atc-bar,
+    .bestseller-image-link.is-hovered .bestseller-atc-bar {
+        position: static;
+        width: 100%;
+        transform: none;
+        padding: 11px 8px;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        font-size: 11px;
+    }
+
+    .bestseller-title {
+        font-size: 14px;
+    }
+
+    .price {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+
+    .occasion-card span {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .combo-banner {
+        min-height: 284px;
+        background: #f1f1ee;
+    }
+
+    .combo-banner img {
+        object-position: 72% center;
+    }
+
+    .combo-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #f1f1ee 0%, rgba(241, 241, 238, 0.95) 29%, rgba(241, 241, 238, 0.16) 58%);
+    }
+
+    .combo-banner-content {
+        padding-top: 70px;
+        max-width: 260px;
+    }
+
+    .combo-banner-content h2 {
+        margin-bottom: 28px;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .combo-banner-content p {
+        display: none;
+    }
+
+    .combo-banner-content .viewall-button {
+        justify-content: flex-start;
+        padding-top: 0;
+    }
+
+    .combo-banner-content .viewall-button a {
+        min-width: 144px;
+        min-height: 44px;
+        padding: 0 18px;
+        background: transparent;
+        color: #262626;
+    }
+
+    .arrival-card-content {
+        bottom: 24px;
+    }
+
+    .arrival-card-content strong {
+        margin-bottom: 12px;
+        padding: 0 14px;
+        font-size: 28px;
+    }
+
+    .promise-section {
+        padding: 50px 0 58px;
+    }
+
+    .promise-shell {
+        display: block;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+
+    .promise-copy {
+        align-items: center;
+        padding: 0 0 34px;
+        text-align: center;
+    }
+
+    .promise-copy h2 {
+        margin-bottom: 20px;
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .promise-copy p {
+        max-width: 300px;
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .promise-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 26px;
+        column-gap: 26px;
+    }
+
+    .promise-feature {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 0;
+        text-align: center;
+    }
+
+    .promise-feature img {
+        width: 54px;
+        height: 54px;
+        margin-right: 0;
+    }
+
+    .promise-feature h3 {
+        font-size: 17px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero-main,
+    .hero-main .image {
+        min-height: 568px;
+        height: 568px;
+    }
+
+    .hero-main .image img {
+        object-position: top center;
+    }
+
+    .hero-text {
+        max-width: 336px;
+    }
+
+    .hero-text h1 {
+        font-size: 25px;
+        line-height: 1.18;
+        margin-bottom: 14px;
+    }
+
+    .hero-text p {
+        max-width: 300px;
+        margin: 0 auto 16px;
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .hero-actions a,
+    .viewall-button a {
+        width: 100%;
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .category-card,
+    .socially-card {
+        flex-basis: 66%;
+    }
+
+    .bestseller-section {
+        --cards-visible: 1.35;
+    }
+
+    .bestseller-track .bestseller-main {
+        flex-basis: 74%;
+    }
+
+    .top-picks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 12px;
+    }
+
+    .arrival-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .occasion-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .combo-banner-content {
+        max-width: 178px;
+        padding-top: 68px;
+    }
+
+    .combo-banner-content h2 {
+        font-size: 20px;
+    }
+
+    .arrival-card-content strong {
+        font-size: 30px;
+    }
+
+    .promise-copy h2 {
+        font-size: 30px;
+    }
+
+    .promise-feature img {
+        width: 52px;
+        height: 52px;
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "main.js": "/kurta_website/static/js/main.f841cfa5.js",
+    "index.html": "/kurta_website/index.html",
+    "main.f841cfa5.js.map": "/kurta_website/static/js/main.f841cfa5.js.map"
+  },
+  "entrypoints": [
+    "static/js/main.f841cfa5.js"
+  ]
+}
