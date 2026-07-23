@@ -1,0 +1,102 @@
+.collection-inner {
+    padding-top: 40px;
+    padding-bottom: 20px;
+}
+
+.collection-inner .site-breadcrumb {
+    margin-bottom: 24px;
+}
+
+.container {
+    display: block;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.collection-card {
+    display: block;
+    text-decoration: none;
+    background: #262626;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.collection-img-wrap {
+    width: 100%;
+    overflow: hidden;
+}
+
+.collection-img-wrap img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.collection-card:hover .collection-img-wrap img {
+    transform: scale(1.1);
+}
+
+.collection-content {
+    display: block;
+    background-color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0px;
+    gap: 5px;
+    text-align: center;
+    font-weight: 400;
+
+}
+
+.collection-title {
+    font-family: 'Outfit';
+    line-height: 1.4;
+    color: #fff;
+    font-size: 22px;
+}
+
+.collection-count {
+    font-size: 17px;
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .collection-title {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .collection-inner {
+        padding-top: 28px;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .collection-title {
+        font-size: 18px;
+    }
+
+    .collection-count {
+        font-size: 15px;
+    }
+}

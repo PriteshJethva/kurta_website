@@ -1,0 +1,102 @@
+.policy-main {
+    display: block;
+    padding-bottom: 60px;
+}
+
+.policy-main .policy-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.policy-inner h3 {
+    margin: 0;
+    padding: 16px 0;
+    color: #262626;
+
+}
+
+.policy-inner h3 a {
+    font-size: 15px;
+    font-family: 'Outfit';
+    font-weight: 400;
+    color: #262626;
+    padding: 0px 3px;
+    line-height: 20px;
+}
+
+.policy-inner h3 span {
+    font-size: 15px;
+    font-family: 'Outfit';
+    font-weight: 400;
+    padding: 0px 3px;
+    line-height: 20px;
+}
+
+.policy-inner h1 {
+    text-align: center;
+    font-size: 40px;
+    font-family: 'Outfit';
+    text-transform: uppercase;
+    font-weight: 500;
+
+}
+
+.policy-inner p {
+    display: inline-block;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 17px;
+    color: #262626;
+    font-weight: 400;
+}
+
+.policy-inner h2 {
+    margin: 40px 0 8px;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.4;
+
+}
+
+.policy-inner ul li {
+    list-style: disc;
+}
+
+.policy-inner ul li p {
+    margin-bottom: 0px;
+    display: inline;
+}
+
+@media (max-width: 767px) {
+    .policy-main {
+        padding-bottom: 42px;
+    }
+
+    .policy-main .policy-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .policy-inner h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .policy-inner h2 {
+        margin-top: 28px;
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    .policy-inner p {
+        font-size: 15px;
+    }
+
+    .policy-inner ul {
+        padding-left: 18px;
+    }
+}
+
+
