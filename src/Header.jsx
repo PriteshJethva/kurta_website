@@ -141,7 +141,7 @@ const Header = () => {
 
                         <div className="logo" >
                             <Link to={ROUTES.home}>
-                                <img src="/images/logo.png" alt="JashnKurta home" />
+                                <img src={`${process.env.PUBLIC_URL}/images/logo.png`} alt="JashnKurta home" />
                             </Link>
                         </div>
 

@@ -13,7 +13,7 @@ import { ROUTES } from "../routes";
 
 const heroImages = {
     desktop: "https://jashnkurta.com/cdn/shop/files/main-banner.png?v=1756791735&width=2000",
-    mobile: "/images/hero-mobile-kurta.png",
+    mobile: `${process.env.PUBLIC_URL}/images/hero-mobile-kurta.png`,
 };
 
 const bestSellerProducts = [

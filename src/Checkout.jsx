@@ -75,7 +75,7 @@ const Checkout = () => {
             currency: "INR",
             name: "JashnKurta",
             description: `Order ${orderNumber}`,
-            image: `${window.location.origin}/images/logo.png`,
+            image: `${window.location.origin}${process.env.PUBLIC_URL}/images/logo.png`,
             prefill: {
                 name: customerName,
                 email: customerEmail,

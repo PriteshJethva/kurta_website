@@ -34,7 +34,7 @@ const Footer = () => {
                     <div className="footer-col footer-brand-col">
                         <div className="footer-image">
                             <Link to={ROUTES.home}>
-                                <img src="/images/logo.png" alt="JashnKurta" />
+                                <img src={`${process.env.PUBLIC_URL}/images/logo.png`} alt="JashnKurta" />
                             </Link>
                         </div>
                         <div className="web-info">
@@ -118,7 +118,7 @@ const Footer = () => {
                 <div className="footer-container">
                     <div className="footer-inner-2">
                         <div className="footer-copy-right-image">
-                            <img src="/images/footer_image.png" alt="" />
+                            <img src={`${process.env.PUBLIC_URL}/images/footer_image.png`} alt="" />
                         </div>
                         <div className="footer-copy-right-text">
                             <div className="copy-right-text">
